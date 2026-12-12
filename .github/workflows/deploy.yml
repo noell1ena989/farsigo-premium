@@ -28,7 +28,7 @@ jobs:
           done
           cat parts/farsigo.part0* > farsigo.zip
           unzip -q farsigo.zip -d site
-          cp index.html site/index.html
+          cp "index .html" site/index.html
           test -f site/index.html
           touch site/.nojekyll
 
