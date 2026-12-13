@@ -1,44 +1,43 @@
-name: FarsiGo Deluxe v41
 
+name: FarsiGo Studio v43
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - uses: actions/checkout@v4
-
-      - name: FarsiGo entpacken
+      - name: FarsiGo entpacken und v43 aktualisieren
         run: |
+          set -euo pipefail
           mkdir -p parts site
           for i in 1 2 3 4; do
             unzip -o "FarsiGo-Teil-$i.zip" -d parts
           done
           cat parts/farsigo.part0* > farsigo.zip
           unzip -q farsigo.zip -d site
-          cp "index .html" site/index.html
-          test -f site/index.html
+          unzip -oq FarsiGo-v43-Update.zip -d site
+          test -s site/index.html
+          test -s site/data.js
+          test -s site/stories.html
+          test -s site/shirin-map.js
           touch site/.nojekyll
-
       - uses: actions/configure-pages@v5
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-
       - name: App veroeffentlichen
         id: deployment
         uses: actions/deploy-pages@v4
-
