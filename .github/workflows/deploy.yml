@@ -27,8 +27,8 @@ jobs:
             unzip -o "FarsiGo-Teil-$i.zip" -d parts
           done
           cat parts/farsigo.part0* > farsigo.zip
-          unz
-          unzip -oq "FarsiGo-v43-Update(3).zip" -d site
+          unzip -q farsigo.zip -d site
+unzip -oq "FarsiGo-v43-Update(3).zip" -d site
           test -s site/index.html
           test -s site/data.js
           test -s site/stories.html
