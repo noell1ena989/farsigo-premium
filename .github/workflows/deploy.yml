@@ -1,5 +1,5 @@
 
-name: FarsiGo Studio v43
+name: FarsiGo Studio v44
 on:
   push:
     branches: [main]
@@ -19,7 +19,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: FarsiGo entpacken und v43 aktualisieren
+      - name: FarsiGo entpacken und v44 aktualisieren
         run: |
           set -euo pipefail
           mkdir -p parts site
@@ -28,7 +28,7 @@ jobs:
           done
           cat parts/farsigo.part0* > farsigo.zip
           unzip -q farsigo.zip -d site
-unzip -oq "FarsiGo-v43-Update(3).zip" -d site
+          unzip -oq "FarsiGo-v43-Update(3).zip" -d site
           test -s site/index.html
           test -s site/data.js
           test -s site/stories.html
